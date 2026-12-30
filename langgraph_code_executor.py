@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 import tempfile
 from typing import Annotated, Dict, List, Literal
 
@@ -208,7 +209,7 @@ Code must be complete, handle errors, and include clear print statements.""",
 
                 try:
                     process_result = subprocess.run(
-                        ["python", temp_file_name],
+                        [sys.executable, temp_file_name],
                         capture_output=True,
                         text=True,
                         check=True,
