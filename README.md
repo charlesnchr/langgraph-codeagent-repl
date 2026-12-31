@@ -23,6 +23,10 @@ export OPENAI_BASE_URL="your-endpoint"
 python langgraph_code_executor.py "What is the 105th prime number?"
 ```
 
+To save a workflow diagram before running the task, add `--save-graph workflow_graph.png`.
+This sends the graph definition to the Mermaid rendering API and overwrites the
+specified file. By default, the script skips rendering.
+
 ## How It Works
 
 The implementation uses a basic graph-based approach with the following steps:

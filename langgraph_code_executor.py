@@ -325,6 +325,11 @@ if __name__ == "__main__":
         default="Calculate the square root of 1.578",
         help="The programming task to execute"
     )
+    parser.add_argument(
+        "--save-graph",
+        metavar="PATH",
+        help="Render the workflow with the Mermaid API and save the PNG to PATH",
+    )
     args = parser.parse_args()
     
     console.print(
@@ -332,7 +337,7 @@ if __name__ == "__main__":
     )
 
     graph = create_repl_graph()
-    # Save the graph figure
-    get_graph_figure(graph, "workflow_graph.png")
+    if args.save_graph:
+        get_graph_figure(graph, args.save_graph)
 
     result = graph.invoke(REPLState(goal=args.goal))
